@@ -21,7 +21,7 @@ You also need a local MySQL 8.x server.
 ## Files
 
 | File | Purpose |
-|---|---|---|
+|---|---|
 | `config.py` | Stores the date range (2020-01-01 to 2024-12-31), ACS release, API URLs, and database settings from `.env` |
 | `census_client.py` | Fetch state-level ACS 5-year estimates from the Census API, save to `data/staging/acs_raw.csv` |
 | `load_acs.py` | Load `acs_raw.csv` into the `stg_acs` table |

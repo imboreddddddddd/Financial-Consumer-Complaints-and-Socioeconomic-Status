@@ -1,0 +1,53 @@
+state_name,state_abbreviation,median_household_income_usd,complaints_per_1000_residents,trend_fitted,residual,std_residual,outlier_over_2sd
+Alaska,AK,92788,4.712,13.576,-8.864,-0.954,False
+Alabama,AL,63999,23.159,11.799,11.36,1.222,False
+Arkansas,AR,60773,11.878,11.6,0.278,0.03,False
+Arizona,AZ,79964,12.537,12.785,-0.248,-0.027,False
+California,CA,99122,15.076,13.967,1.109,0.119,False
+Colorado,CO,95470,6.906,13.742,-6.836,-0.736,False
+Connecticut,CT,95781,12.318,13.761,-1.443,-0.155,False
+District of Columbia,DC,109870,32.121,14.631,17.49,1.882,False
+Delaware,DE,84954,29.103,13.093,16.01,1.723,False
+Florida,FL,74568,34.411,12.451,21.96,2.363,True
+Georgia,GA,77353,39.297,12.623,26.674,2.87,True
+Hawaii,HI,100389,6.394,14.045,-7.651,-0.823,False
+Iowa,IA,75059,4.213,12.482,-8.269,-0.89,False
+Idaho,ID,77800,3.598,12.651,-9.053,-0.974,False
+Illinois,IL,83390,19.703,12.996,6.707,0.722,False
+Indiana,IN,71957,10.538,12.29,-1.752,-0.189,False
+Kansas,KS,74275,4.873,12.433,-7.56,-0.813,False
+Kentucky,KY,63726,5.485,11.782,-6.297,-0.678,False
+Louisiana,LA,60756,25.343,11.599,13.744,1.479,False
+Massachusetts,MA,103960,10.77,14.266,-3.496,-0.376,False
+Maryland,MD,103678,24.013,14.248,9.765,1.051,False
+Maine,ME,74733,3.479,12.462,-8.983,-0.967,False
+Michigan,MI,72875,13.12,12.347,0.773,0.083,False
+Minnesota,MN,89062,5.965,13.346,-7.381,-0.794,False
+Missouri,MO,70702,10.776,12.213,-1.437,-0.155,False
+Mississippi,MS,56447,20.238,11.333,8.905,0.958,False
+Montana,MT,72509,3.102,12.324,-9.222,-0.992,False
+North Carolina,NC,72388,17.497,12.317,5.18,0.557,False
+North Dakota,ND,76657,4.384,12.58,-8.196,-0.882,False
+Nebraska,NE,76475,6.014,12.569,-6.555,-0.705,False
+New Hampshire,NH,99031,4.733,13.962,-9.229,-0.993,False
+New Jersey,NJ,103556,21.306,14.241,7.065,0.76,False
+New Mexico,NM,64059,5.519,11.803,-6.284,-0.676,False
+Nevada,NV,78260,26.945,12.679,14.266,1.535,False
+New York,NY,85974,18.659,13.156,5.503,0.592,False
+Ohio,OH,71389,10.935,12.255,-1.32,-0.142,False
+Oklahoma,OK,65039,6.568,11.863,-5.295,-0.57,False
+Oregon,OR,83011,4.721,12.973,-8.252,-0.888,False
+Pennsylvania,PA,77971,22.01,12.662,9.348,1.006,False
+Puerto Rico,PR,26297,5.718,9.472,-3.754,-0.404,False
+Rhode Island,RI,87796,10.504,13.268,-2.764,-0.297,False
+South Carolina,SC,69324,21.022,12.128,8.894,0.957,False
+South Dakota,SD,75081,2.725,12.483,-9.758,-1.05,False
+Tennessee,TN,69595,14.112,12.144,1.968,0.212,False
+Texas,TX,78476,23.283,12.693,10.59,1.139,False
+Utah,UT,95166,5.489,13.723,-8.234,-0.886,False
+Virginia,VA,93170,14.193,13.6,0.593,0.064,False
+Vermont,VT,81203,3.074,12.861,-9.787,-1.053,False
+Washington,WA,98141,5.833,13.907,-8.074,-0.869,False
+Wisconsin,WI,77485,6.545,12.632,-6.087,-0.655,False
+West Virginia,WV,59608,4.1,11.528,-7.428,-0.799,False
+Wyoming,WY,76176,3.877,12.551,-8.674,-0.933,False

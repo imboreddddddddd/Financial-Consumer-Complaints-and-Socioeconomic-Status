@@ -1,0 +1,270 @@
+==============================================================================
+RAW DATA BACKTEST: CFPB complaints CSVs and Census ACS CSV
+==============================================================================
+Run date:        2026-12-06 19:24:31
+Script:          scripts/backtest_csv.py
+CFPB folder:     data/staging/cfpb (60 files matching cfpb_*.csv)
+ACS file:        data/staging/acs_raw.csv
+Study period:    2020-01-01 to 2024-12-31
+Observed dates:  2020-01-01 to 2024-12-31 (date_received)
+Rows read:       5,766,690
+Run time:        14.9 seconds
+Flag rule:       |% diff| > 0.5% (or any nonzero value when 0 is expected)
+
+SUMMARY: 60 checks, 60 passed, 0 flagged
+
+Note: the reference counts are a CFPB API snapshot checked on 2026-12-06
+(see CLAUDE.md). The CFPB can revise or remove historical records, so small
+differences can be real changes in the source, not errors in our files.
+The blank-state reference (24,900) is approximate.
+
+FLAGGED CHECKS: none
+
+==============================================================================
+ROWS AND IDS
+==============================================================================
+Check                               Expected   Observed  Abs diff   % diff  Status
+---------------------------------  ---------  ---------  --------  -------  ------
+Total rows                         5,766,690  5,766,690        +0  +0.000%  PASS
+Distinct complaint_id              5,766,690  5,766,690        +0  +0.000%  PASS
+Duplicate complaint_id rows                0          0        +0      n/a  PASS
+Non-numeric or blank complaint_id          0          0        +0      n/a  PASS
+
+==============================================================================
+FILES AND DATES
+==============================================================================
+Check                                       Expected  Observed  Abs diff   % diff  Status
+------------------------------------------  --------  --------  --------  -------  ------
+Monthly files found                               60        60        +0  +0.000%  PASS
+Months with no file                                0         0        +0      n/a  PASS
+Files with dates outside their month               0         0        +0      n/a  PASS
+Rows with dates outside their file's month         0         0        +0      n/a  PASS
+Blank or unreadable date_received                  0         0        +0      n/a  PASS
+Rows before 2020-01-01                             0         0        +0      n/a  PASS
+Rows after 2024-12-31                              0         0        +0      n/a  PASS
+
+==============================================================================
+PRODUCTS
+==============================================================================
+Check                                                                          Expected   Observed  Abs diff   % diff  Status
+----------------------------------------------------------------------------  ---------  ---------  --------  -------  ------
+Credit reporting or other personal consumer reports                           2,767,637  2,767,637        +0  +0.000%  PASS
+Credit reporting, credit repair services, or other personal consumer reports  1,840,247  1,840,247        +0  +0.000%  PASS
+Debt collection                                                                 407,606    407,606        +0  +0.000%  PASS
+Checking or savings account                                                     194,070    194,070        +0  +0.000%  PASS
+Credit card or prepaid card                                                     140,890    140,890        +0  +0.000%  PASS
+Mortgage                                                                        118,748    118,748        +0  +0.000%  PASS
+Credit card                                                                      97,861     97,861        +0  +0.000%  PASS
+Money transfer, virtual currency, or money service                               66,236     66,236        +0  +0.000%  PASS
+Vehicle loan or lease                                                            49,586     49,586        +0  +0.000%  PASS
+Student loan                                                                     41,735     41,735        +0  +0.000%  PASS
+Payday loan, title loan, or personal loan                                        18,997     18,997        +0  +0.000%  PASS
+Payday loan, title loan, personal loan, or advance loan                          11,595     11,595        +0  +0.000%  PASS
+Prepaid card                                                                      8,585      8,585        +0  +0.000%  PASS
+Debt or credit management                                                         2,897      2,897        +0  +0.000%  PASS
+Products not in the reference list  (0 names)                                         0          0        +0      n/a  PASS
+
+==============================================================================
+PRODUCT CATEGORIES
+==============================================================================
+Check                                                                   Expected   Observed  Abs diff   % diff  Status
+---------------------------------------------------------------------  ---------  ---------  --------  -------  ------
+Credit reporting  (2 names)                                            4,607,884  4,607,884        +0  +0.000%  PASS
+Credit card or prepaid card  (3 names)                                   247,336    247,336        +0  +0.000%  PASS
+Payday / personal loans  (2 names)                                        30,592     30,592        +0  +0.000%  PASS
+Credit reporting share of all rows (%)  (reference is rounded to 0.1)      79.90      79.91     +0.01  +0.013%  PASS
+
+==============================================================================
+STATES
+==============================================================================
+Check                                                                                           Expected  Observed  Abs diff   % diff  Status
+----------------------------------------------------------------------------------------------  --------  --------  --------  -------  ------
+State FL                                                                                         771,356   771,356        +0  +0.000%  PASS
+State TX                                                                                         702,892   702,892        +0  +0.000%  PASS
+State CA                                                                                         592,308   592,308        +0  +0.000%  PASS
+State GA                                                                                         429,930   429,930        +0  +0.000%  PASS
+State NY                                                                                         370,422   370,422        +0  +0.000%  PASS
+Top 5 states match FL, TX, CA, GA, NY in order  (1 = yes, 0 = no; observed FL, TX, CA, GA, NY)         1         1        +0  +0.000%  PASS
+Blank state  (reference is approximate)                                                           24,900    24,873       -27  -0.108%  PASS
+
+==============================================================================
+TERRITORY AND MILITARY CODES
+==============================================================================
+Check                                      Expected  Observed  Abs diff   % diff  Status
+-----------------------------------------  --------  --------  --------  -------  ------
+State VI                                      1,376     1,376        +0  +0.000%  PASS
+State AE                                      1,009     1,009        +0  +0.000%  PASS
+State AP                                        508       508        +0  +0.000%  PASS
+State GU                                        202       202        +0  +0.000%  PASS
+State AA                                         59        59        +0  +0.000%  PASS
+State AS                                         39        39        +0  +0.000%  PASS
+State MP                                         34        34        +0  +0.000%  PASS
+State MH                                          2         2        +0  +0.000%  PASS
+State FM                                          1         1        +0  +0.000%  PASS
+Territory and military total                  3,230     3,230        +0  +0.000%  PASS
+UNITED STATES MINOR OUTLYING ISLANDS            643       643        +0  +0.000%  PASS
+Other unexpected state values  (0 values)         0         0        +0      n/a  PASS
+
+==============================================================================
+TAGS
+==============================================================================
+Check                                Expected  Observed  Abs diff   % diff  Status
+-----------------------------------  --------  --------  --------  -------  ------
+Tag "Servicemember"                   235,391   235,391        +0  +0.000%  PASS
+Tag "Older American"                   92,216    92,216        +0  +0.000%  PASS
+Tag "Older American, Servicemember"    27,895    27,895        +0  +0.000%  PASS
+
+==============================================================================
+ACS
+==============================================================================
+Check                                  Expected  Observed  Abs diff   % diff  Status
+-------------------------------------  --------  --------  --------  -------  ------
+Rows in acs_raw.csv                          52        52        +0  +0.000%  PASS
+Expected FIPS codes missing                   0         0        +0      n/a  PASS
+Unexpected FIPS codes                         0         0        +0      n/a  PASS
+Duplicate FIPS codes                          0         0        +0      n/a  PASS
+Blank cells (all columns)                     0         0        +0      n/a  PASS
+Non-numeric values in numeric columns         0         0        +0      n/a  PASS
+Negative values in numeric columns            0         0        +0      n/a  PASS
+Bachelor's+ % outside 0 to 100                0         0        +0      n/a  PASS
+
+Column              Min         Max          Mean
+--------------  -------  ----------  ------------
+B01003_001E     582,397  39,287,377  6,503,015.54
+B19013_001E      26,297     109,870     79,370.92
+B15003_001E     398,785  27,073,960  4,485,163.06
+B15003_022E      76,056   6,133,461    968,851.46
+B15003_023E      33,641   2,668,158    450,179.98
+B15003_024E       6,395     713,292    103,577.29
+B15003_025E       5,757     524,894     75,176.56
+S1701_C03_001E     7.20       40.50         12.78
+S2301_C04_001E     2.80       10.70          4.93
+
+Bachelor's degree or higher (% of age 25+): min 24.1% (West Virginia), max 64.2% (District of Columbia), median 34.4%
+
+==============================================================================
+INFORMATIONAL COUNTS (no reference value)
+==============================================================================
+Measure                                  Count  % of rows
+-----------------------------------  ---------  ---------
+Blank sub_product                           98     0.002%
+Blank issue                                  6     0.000%
+Blank company                                0     0.000%
+Blank tags                           5,411,188    93.835%
+Blank timely                                 0     0.000%
+Blank submitted_via                          0     0.000%
+Distinct companies (non-blank)           5,887
+Distinct state values (incl. blank)         63
+Distinct products                           14
+
+Rows per year (from date_received):
+Year      Count  % of rows
+----  ---------  ---------
+2020    444,212     7.703%
+2021    495,940     8.600%
+2022    800,245    13.877%
+2023  1,292,041    22.405%
+2024  2,734,252    47.415%
+
+timely:
+Value      Count  % of rows
+-----  ---------  ---------
+Yes    5,737,628    99.496%
+No        29,062     0.504%
+
+submitted_via:
+Channel          Count  % of rows
+-----------  ---------  ---------
+Web          5,559,102    96.400%
+Phone          104,958     1.820%
+Referral        70,200     1.217%
+Postal mail     27,055     0.469%
+Fax              5,358     0.093%
+Email               17     0.000%
+
+company_response:
+Response                             Count  % of rows
+-------------------------------  ---------  ---------
+Closed with explanation          3,427,879    59.443%
+Closed with non-monetary relief  2,246,276    38.953%
+Closed with monetary relief         88,053     1.527%
+Untimely response                    4,461     0.077%
+(blank)                                 20     0.000%
+In progress                              1     0.000%
+
+All tag values (exact text):
+Tags                               Count  % of rows
+-----------------------------  ---------  ---------
+(blank)                        5,411,188    93.835%
+Servicemember                    235,391     4.082%
+Older American                    92,216     1.599%
+Older American, Servicemember     27,895     0.484%
+
+==============================================================================
+PER-FILE DETAIL
+==============================================================================
+File                                 Rows  Min date    Max date    Rows outside month
+------------------------------  ---------  ----------  ----------  ------------------
+cfpb_2020-01-01_2020-01-31.csv     26,394  2020-01-01  2020-01-31                   0
+cfpb_2020-02-01_2020-02-29.csv     25,079  2020-02-01  2020-02-29                   0
+cfpb_2020-03-01_2020-03-31.csv     29,480  2020-03-01  2020-03-31                   0
+cfpb_2020-04-01_2020-04-30.csv     34,794  2020-04-01  2020-04-30                   0
+cfpb_2020-05-01_2020-05-31.csv     36,987  2020-05-01  2020-05-31                   0
+cfpb_2020-06-01_2020-06-30.csv     37,888  2020-06-01  2020-06-30                   0
+cfpb_2020-07-01_2020-07-31.csv     40,639  2020-07-01  2020-07-31                   0
+cfpb_2020-08-01_2020-08-31.csv     39,187  2020-08-01  2020-08-31                   0
+cfpb_2020-09-01_2020-09-30.csv     39,874  2020-09-01  2020-09-30                   0
+cfpb_2020-10-01_2020-10-31.csv     43,975  2020-10-01  2020-10-31                   0
+cfpb_2020-11-01_2020-11-30.csv     41,540  2020-11-01  2020-11-30                   0
+cfpb_2020-12-01_2020-12-31.csv     48,375  2020-12-01  2020-12-31                   0
+cfpb_2021-01-01_2021-01-31.csv     42,475  2021-01-01  2021-01-31                   0
+cfpb_2021-02-01_2021-02-28.csv     33,262  2021-02-01  2021-02-28                   0
+cfpb_2021-03-01_2021-03-31.csv     41,172  2021-03-01  2021-03-31                   0
+cfpb_2021-04-01_2021-04-30.csv     39,665  2021-04-01  2021-04-30                   0
+cfpb_2021-05-01_2021-05-31.csv     41,313  2021-05-01  2021-05-31                   0
+cfpb_2021-06-01_2021-06-30.csv     45,732  2021-06-01  2021-06-30                   0
+cfpb_2021-07-01_2021-07-31.csv     45,075  2021-07-01  2021-07-31                   0
+cfpb_2021-08-01_2021-08-31.csv     42,584  2021-08-01  2021-08-31                   0
+cfpb_2021-09-01_2021-09-30.csv     40,371  2021-09-01  2021-09-30                   0
+cfpb_2021-10-01_2021-10-31.csv     39,295  2021-10-01  2021-10-31                   0
+cfpb_2021-11-01_2021-11-30.csv     39,069  2021-11-01  2021-11-30                   0
+cfpb_2021-12-01_2021-12-31.csv     45,927  2021-12-01  2021-12-31                   0
+cfpb_2022-01-01_2022-01-31.csv     53,229  2022-01-01  2022-01-31                   0
+cfpb_2022-02-01_2022-02-28.csv     53,185  2022-02-01  2022-02-28                   0
+cfpb_2022-03-01_2022-03-31.csv     61,896  2022-03-01  2022-03-31                   0
+cfpb_2022-04-01_2022-04-30.csv     72,243  2022-04-01  2022-04-30                   0
+cfpb_2022-05-01_2022-05-31.csv     60,376  2022-05-01  2022-05-31                   0
+cfpb_2022-06-01_2022-06-30.csv     61,869  2022-06-01  2022-06-30                   0
+cfpb_2022-07-01_2022-07-31.csv     64,438  2022-07-01  2022-07-31                   0
+cfpb_2022-08-01_2022-08-31.csv     69,257  2022-08-01  2022-08-31                   0
+cfpb_2022-09-01_2022-09-30.csv     65,777  2022-09-01  2022-09-30                   0
+cfpb_2022-10-01_2022-10-31.csv     75,791  2022-10-01  2022-10-31                   0
+cfpb_2022-11-01_2022-11-30.csv     77,038  2022-11-01  2022-11-30                   0
+cfpb_2022-12-01_2022-12-31.csv     85,146  2022-12-01  2022-12-31                   0
+cfpb_2023-01-01_2023-01-31.csv     93,933  2023-01-01  2023-01-31                   0
+cfpb_2023-02-01_2023-02-28.csv     86,539  2023-02-01  2023-02-28                   0
+cfpb_2023-03-01_2023-03-31.csv    110,635  2023-03-01  2023-03-31                   0
+cfpb_2023-04-01_2023-04-30.csv     97,084  2023-04-01  2023-04-30                   0
+cfpb_2023-05-01_2023-05-31.csv    106,211  2023-05-01  2023-05-31                   0
+cfpb_2023-06-01_2023-06-30.csv    104,424  2023-06-01  2023-06-30                   0
+cfpb_2023-07-01_2023-07-31.csv    106,772  2023-07-01  2023-07-31                   0
+cfpb_2023-08-01_2023-08-31.csv    119,711  2023-08-01  2023-08-31                   0
+cfpb_2023-09-01_2023-09-30.csv    112,887  2023-09-01  2023-09-30                   0
+cfpb_2023-10-01_2023-10-31.csv    117,419  2023-10-01  2023-10-31                   0
+cfpb_2023-11-01_2023-11-30.csv    113,362  2023-11-01  2023-11-30                   0
+cfpb_2023-12-01_2023-12-31.csv    123,064  2023-12-01  2023-12-31                   0
+cfpb_2024-01-01_2024-01-31.csv    143,364  2024-01-01  2024-01-31                   0
+cfpb_2024-02-01_2024-02-29.csv    157,614  2024-02-01  2024-02-29                   0
+cfpb_2024-03-01_2024-03-31.csv    177,815  2024-03-01  2024-03-31                   0
+cfpb_2024-04-01_2024-04-30.csv    191,118  2024-04-01  2024-04-30                   0
+cfpb_2024-05-01_2024-05-31.csv    211,959  2024-05-01  2024-05-31                   0
+cfpb_2024-06-01_2024-06-30.csv    204,165  2024-06-01  2024-06-30                   0
+cfpb_2024-07-01_2024-07-31.csv    232,650  2024-07-01  2024-07-31                   0
+cfpb_2024-08-01_2024-08-31.csv    263,816  2024-08-01  2024-08-31                   0
+cfpb_2024-09-01_2024-09-30.csv    264,821  2024-09-01  2024-09-30                   0
+cfpb_2024-10-01_2024-10-31.csv    295,871  2024-10-01  2024-10-31                   0
+cfpb_2024-11-01_2024-11-30.csv    287,077  2024-11-01  2024-11-30                   0
+cfpb_2024-12-01_2024-12-31.csv    303,982  2024-12-01  2024-12-31                   0
+TOTAL                           5,766,690  2020-01-01  2024-12-31                   0
+
+SUMMARY: 60 checks, 60 passed, 0 flagged

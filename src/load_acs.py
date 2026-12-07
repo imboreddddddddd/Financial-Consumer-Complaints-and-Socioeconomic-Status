@@ -15,6 +15,11 @@ def main() -> None:
     # Read all columns as text to preserve the original values.
     table = pd.read_csv(INPUT_FILE, dtype=str)
 
+    # Label the rows with the ACS period from config.py, so the SQL can read the
+    # label from stg_acs instead of typing it a second time (known problem 8).
+    # stg_acs must have a data_period column for this insert to work.
+    table["data_period"] = config.ACS_DATA_PERIOD_LABEL
+
     engine = create_engine(config.database_url())
     with engine.begin() as connection:
         connection.execute(text("TRUNCATE TABLE stg_acs"))

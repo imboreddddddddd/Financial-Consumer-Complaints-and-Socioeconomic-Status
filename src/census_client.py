@@ -39,18 +39,32 @@ def request_table(url: str, variables: list[str]) -> pd.DataFrame:
     params = {
         "get": ",".join(["NAME"] + variables),
         "for": "state:*",
-        "key": config.CENSUS_API_KEY,
     }
+    # The key is optional. The Census API allows a small number of requests
+    # without one, so we only send it when it is set in .env.
+    if config.CENSUS_API_KEY:
+        params["key"] = config.CENSUS_API_KEY
     try:
-        response = requests.get(url, params=params, timeout=30)
+        # allow_redirects=False: when the key is missing or invalid, the Census API
+        # redirects to an HTML help page instead of returning an error code.
+        response = requests.get(url, params=params, timeout=30, allow_redirects=False)
         response.raise_for_status()
     except requests.RequestException as error:
-        
-        # Preferably don't print errors since the URL contains the API key.
+        # Do not print the error itself, because the URL can contain the API key.
         raise SystemExit(f"Census API request failed ({type(error).__name__}) for {url}")
 
+    if response.is_redirect or response.headers.get("x-datawebapi-keyerror"):
+        raise SystemExit(
+            "The Census API rejected the request because the API key is missing or invalid. "
+            "Get a free key at https://api.census.gov/data/key_signup.html and set "
+            "CENSUS_API_KEY in your .env file."
+        )
+
     # The first row contains the column names; the remaining rows contain the data.
-    rows = response.json()
+    try:
+        rows = response.json()
+    except ValueError:
+        raise SystemExit(f"The Census API did not return JSON for {url}")
     return pd.DataFrame(rows[1:], columns=rows[0])
 
 
@@ -59,7 +73,7 @@ def fetch_acs_states() -> pd.DataFrame:
     Get all required Census variables for each state.
     """
     if not config.CENSUS_API_KEY:
-        raise SystemExit("CENSUS_API_KEY is missing. Add it to your .env file.")
+        print("Note: CENSUS_API_KEY is not set, so requests are sent without a key.")
 
     detailed = request_table(BASE_URL, DETAILED_VARIABLES)
     subject = request_table(f"{BASE_URL}/subject", SUBJECT_VARIABLES)

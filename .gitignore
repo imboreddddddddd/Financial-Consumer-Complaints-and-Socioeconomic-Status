@@ -1,3 +1,8 @@
+# Private AI workflow files (Mason only)
+CLAUDE.md
+plan.md
+.claude/
+
 # Logs
 logs
 *.log
@@ -241,3 +246,6 @@ poetry.lock  # remove this line if you want to commit Poetry lockfiles
 
 # Hatch
 .hatch/
+# OS and editor junk
+.DS_Store
+*.bak

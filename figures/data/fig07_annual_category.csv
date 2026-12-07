@@ -1,0 +1,36 @@
+complaint_year,category_group,complaint_count
+2020,All categories except credit reporting,160497
+2021,All categories except credit reporting,188402
+2022,All categories except credit reporting,196064
+2023,All categories except credit reporting,245175
+2024,All categories except credit reporting,368668
+2020,Checking or savings account,24238
+2021,Checking or savings account,29556
+2022,Checking or savings account,37582
+2023,Checking or savings account,49873
+2024,Checking or savings account,52821
+2020,Credit card or prepaid card,33879
+2021,Credit card or prepaid card,31822
+2022,Credit card or prepaid card,39879
+2023,Credit card or prepaid card,59444
+2024,Credit card or prepaid card,82312
+2020,Credit reporting,283715
+2021,Credit reporting,307538
+2022,Credit reporting,604181
+2023,Credit reporting,1046866
+2024,Credit reporting,2365584
+2020,Debt collection,53868
+2021,Debt collection,70300
+2022,Debt collection,59438
+2023,Debt collection,68106
+2024,Debt collection,155894
+2020,Mortgage,24652
+2021,Mortgage,26527
+2022,Mortgage,23278
+2023,Mortgage,22853
+2024,Mortgage,21438
+2020,Other (5 smaller categories),23860
+2021,Other (5 smaller categories),30197
+2022,Other (5 smaller categories),35887
+2023,Other (5 smaller categories),44899
+2024,Other (5 smaller categories),56203

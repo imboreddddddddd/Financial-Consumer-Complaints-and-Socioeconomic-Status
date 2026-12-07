@@ -1,0 +1,5 @@
+poverty_quartile,min_poverty_pct,max_poverty_pct,all_complaints,debt_collection_complaints,credit_reporting_complaints,debt_collection_pct,credit_reporting_pct,combined_pct,combined_per_1000_residents
+1,7.20,10.10,752395,54667,556952,7.27,74.02,81.29,9.872
+2,10.40,11.80,677411,44566,541829,6.58,79.99,86.56,12.295
+3,11.90,13.80,2682239,188229,2163824,7.02,80.67,87.69,16.670
+4,13.80,40.50,1625899,118314,1333883,7.28,82.04,89.32,16.614

@@ -1,0 +1,9 @@
+scope,income_quartile,all_complaints,monetary_relief_pct,non_monetary_relief_pct,any_relief_pct,explanation_pct,untimely_pct,other_or_not_recorded_pct,relief_per_100_explanations
+All complaints,1,826298,1.15,38.37,39.52,60.39,0.09,0.00,65.44
+All complaints,2,1649713,1.09,40.75,41.84,58.08,0.07,0.00,72.04
+All complaints,3,1931573,1.46,39.67,41.13,58.81,0.07,0.00,69.93
+All complaints,4,1330360,2.34,36.49,38.83,61.08,0.08,0.00,63.57
+Excluding credit reporting,1,157428,5.78,12.09,17.87,81.79,0.33,0.00,21.85
+Excluding credit reporting,2,279784,6.16,12.66,18.82,80.88,0.30,0.00,23.27
+Excluding credit reporting,3,375422,7.24,14.27,21.50,78.25,0.24,0.00,27.48
+Excluding credit reporting,4,328822,9.16,10.88,20.04,79.70,0.25,0.00,25.15

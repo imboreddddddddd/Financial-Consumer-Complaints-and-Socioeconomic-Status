@@ -1,0 +1,15 @@
+region_name,division_name,complaint_count,complaints_with_timely_flag,timely_complaints,timely_response_pct
+Midwest,East North Central,622408,622408,619434,99.52
+Midwest,West North Central,146667,146667,145607,99.28
+Midwest,All divisions,769075,769075,765041,99.48
+Northeast,Middle Atlantic,856034,856034,852646,99.60
+Northeast,New England,145503,145503,144460,99.28
+Northeast,All divisions,1001537,1001537,997106,99.56
+South,East South Central,302038,302038,300442,99.47
+South,South Atlantic,1831846,1831846,1823269,99.53
+South,West South Central,882456,882456,878673,99.57
+South,All divisions,3016340,3016340,3002384,99.54
+West,Mountain,261809,261809,260016,99.32
+West,Pacific,670688,670688,666338,99.35
+West,All divisions,932497,932497,926354,99.34
+All regions,All divisions,5719449,5719449,5690885,99.50

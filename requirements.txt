@@ -3,3 +3,13 @@ requests
 python-dotenv
 sqlalchemy
 pymysql
+numpy
+scipy
+matplotlib
+seaborn
+plotly
+kaleido
+Pillow
+nbformat
+jupyter
+python-pptx

@@ -1,0 +1,17 @@
+income_quartile,response_group,complaint_count,pct_of_quartile_complaints,any_relief_pct_of_quartile
+1,Closed with explanation,499008,60.39,39.52
+1,Closed with non-monetary relief,317059,38.37,39.52
+1,Closed with monetary relief,9490,1.15,39.52
+1,"Untimely, in progress, or not recorded",741,0.09,39.52
+2,Closed with explanation,958205,58.08,41.84
+2,Closed with non-monetary relief,672252,40.75,41.84
+2,Closed with monetary relief,18028,1.09,41.84
+2,"Untimely, in progress, or not recorded",1228,0.07,41.84
+3,Closed with explanation,1135899,58.81,41.13
+3,Closed with non-monetary relief,766246,39.67,41.13
+3,Closed with monetary relief,28118,1.46,41.13
+3,"Untimely, in progress, or not recorded",1310,0.07,41.13
+4,Closed with explanation,812644,61.08,38.83
+4,Closed with non-monetary relief,485479,36.49,38.83
+4,Closed with monetary relief,31116,2.34,38.83
+4,"Untimely, in progress, or not recorded",1121,0.08,38.83

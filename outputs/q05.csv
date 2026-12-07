@@ -1,0 +1,9 @@
+quartile_type,quartile,states_in_quartile,min_measure_pct,max_measure_pct,total_population,complaint_count,pooled_complaints_per_1000,avg_state_complaints_per_1000
+Poverty rate,1,13,7.20,10.10,61956550,752395,12.144,9.670
+Poverty rate,2,13,10.40,11.80,47693904,677411,14.203,9.339
+Poverty rate,3,13,11.90,13.80,141096760,2682239,19.010,16.361
+Poverty rate,4,13,13.80,40.50,87409594,1625899,18.601,15.623
+Unemployment rate,1,13,2.80,3.90,26199208,129139,4.929,4.316
+Unemployment rate,2,13,4.00,4.90,99489066,1713316,17.221,13.250
+Unemployment rate,3,13,4.90,5.60,102595715,2021882,19.707,16.583
+Unemployment rate,4,13,5.70,10.70,109872819,1873607,17.053,16.843

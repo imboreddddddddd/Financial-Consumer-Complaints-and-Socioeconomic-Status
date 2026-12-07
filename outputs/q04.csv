@@ -1,0 +1,5 @@
+bachelors_quartile,states_in_quartile,min_bachelors_pct,max_bachelors_pct,total_population,complaint_count,pooled_complaints_per_1000,avg_state_complaints_per_1000,states
+1,13,24.13,31.06,49075750,679352,13.843,12.575,AL AR IN KY LA MS NM NV OK PR TN WV WY
+2,13,31.42,34.15,106847048,2074772,19.418,11.712,AK AZ FL IA ID MI MO ND OH SC SD TX WI
+3,13,34.58,37.74,92622274,1620320,17.494,12.889,CA DE GA HI KS ME MT NC NE OR PA RI UT
+4,13,37.85,64.25,89611736,1363500,15.216,13.815,CO CT DC IL MA MD MN NH NJ NY VA VT WA

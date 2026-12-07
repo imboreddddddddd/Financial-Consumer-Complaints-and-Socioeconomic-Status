@@ -1,0 +1,4 @@
+figure,x,y,n,pearson_r,p_value,slope,intercept,n_without_pr,pearson_r_without_pr,p_value_without_pr,outliers_over_2sd
+fig03_scatter_income,median_household_income_usd,complaints_per_1000_residents,52,0.1002,0.4797129146307945,6.173042054138583e-05,7.848361078165089,51,0.055,0.7013952327762403,"FL, GA"
+fig04_scatter_education,bachelors_degree_or_higher_pct,complaints_per_1000_residents,52,0.1678,0.23453896424031462,0.23118402778546052,4.622376463405182,51,0.1578,0.2688789840744184,"FL, GA"
+fig08_scatter_poverty_ex_credit,poverty_rate_pct,complaints_per_1000_ex_credit,52,-0.1022,0.47086512916284834,-0.031182514722146497,3.2439143178831142,51,0.1457,0.307712562536052,"DC, DE, GA"

@@ -1,0 +1,51 @@
+category_name,complaint_year,complaint_count,pct_of_year_complaints,previous_year_count,yoy_pct_change
+Checking or savings account,2020,24238,5.46,,
+Checking or savings account,2021,29556,5.96,24238,21.94
+Checking or savings account,2022,37582,4.70,29556,27.16
+Checking or savings account,2023,49873,3.86,37582,32.70
+Checking or savings account,2024,52821,1.93,49873,5.91
+Credit card or prepaid card,2020,33879,7.63,,
+Credit card or prepaid card,2021,31822,6.42,33879,-6.07
+Credit card or prepaid card,2022,39879,4.98,31822,25.32
+Credit card or prepaid card,2023,59444,4.60,39879,49.06
+Credit card or prepaid card,2024,82312,3.01,59444,38.47
+Credit reporting,2020,283715,63.87,,
+Credit reporting,2021,307538,62.01,283715,8.40
+Credit reporting,2022,604181,75.50,307538,96.46
+Credit reporting,2023,1046866,81.02,604181,73.27
+Credit reporting,2024,2365584,86.52,1046866,125.97
+Debt collection,2020,53868,12.13,,
+Debt collection,2021,70300,14.18,53868,30.50
+Debt collection,2022,59438,7.43,70300,-15.45
+Debt collection,2023,68106,5.27,59438,14.58
+Debt collection,2024,155894,5.70,68106,128.90
+Debt or credit management,2020,0,0.00,,
+Debt or credit management,2021,0,0.00,0,
+Debt or credit management,2022,0,0.00,0,
+Debt or credit management,2023,484,0.04,0,
+Debt or credit management,2024,2413,0.09,484,398.55
+"Money transfer, virtual currency, or money service",2020,8306,1.87,,
+"Money transfer, virtual currency, or money service",2021,13896,2.80,8306,67.30
+"Money transfer, virtual currency, or money service",2022,13534,1.69,13896,-2.61
+"Money transfer, virtual currency, or money service",2023,13749,1.06,13534,1.59
+"Money transfer, virtual currency, or money service",2024,16751,0.61,13749,21.83
+Mortgage,2020,24652,5.55,,
+Mortgage,2021,26527,5.35,24652,7.61
+Mortgage,2022,23278,2.91,26527,-12.25
+Mortgage,2023,22853,1.77,23278,-1.83
+Mortgage,2024,21438,0.78,22853,-6.19
+"Payday, title, or personal loan",2020,4199,0.95,,
+"Payday, title, or personal loan",2021,4352,0.88,4199,3.64
+"Payday, title, or personal loan",2022,5762,0.72,4352,32.40
+"Payday, title, or personal loan",2023,7243,0.56,5762,25.70
+"Payday, title, or personal loan",2024,9036,0.33,7243,24.75
+Student loan,2020,4385,0.99,,
+Student loan,2021,4126,0.83,4385,-5.91
+Student loan,2022,7952,0.99,4126,92.73
+Student loan,2023,10629,0.82,7952,33.66
+Student loan,2024,14643,0.54,10629,37.76
+Vehicle loan or lease,2020,6970,1.57,,
+Vehicle loan or lease,2021,7823,1.58,6970,12.24
+Vehicle loan or lease,2022,8639,1.08,7823,10.43
+Vehicle loan or lease,2023,12794,0.99,8639,48.10
+Vehicle loan or lease,2024,13360,0.49,12794,4.42

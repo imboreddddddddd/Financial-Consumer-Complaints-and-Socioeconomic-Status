@@ -1,0 +1,5 @@
+income_quartile,states_in_quartile,min_median_income_usd,max_median_income_usd,total_population,complaint_count,pooled_complaints_per_1000,avg_state_complaints_per_1000,states
+1,13,26297,71389,61756000,826298,13.380,12.681,AL AR KY LA MO MS NM OH OK PR SC TN WV
+2,13,71957,77353,73931491,1649713,22.314,11.348,FL GA IA IN KS ME MI MT NC ND NE SD WY
+3,13,77485,89062,106930647,1931573,18.064,14.357,AZ DE ID IL MN NV NY OR PA RI TX VT WI
+4,13,92788,109870,95538670,1330360,13.925,12.605,AK CA CO CT DC HI MA MD NH NJ UT VA WA

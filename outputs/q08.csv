@@ -1,0 +1,26 @@
+state_abbreviation,state_name,category_name,complaint_count,state_category_pct,national_category_pct,location_quotient,state_category_per_1000_residents,national_category_per_1000_residents,per_resident_ratio
+ME,Maine,Student loan,196,4.06,0.72,5.64,0.141,0.122,1.16
+VT,Vermont,Mortgage,224,11.26,2.04,5.51,0.346,0.347,1.0
+NH,New Hampshire,Student loan,229,3.47,0.72,4.81,0.164,0.122,1.34
+OR,Oregon,Student loan,687,3.42,0.72,4.75,0.161,0.122,1.32
+WY,Wyoming,"Money transfer, virtual currency, or money service",104,4.61,1.05,4.40,0.179,0.178,1.01
+MT,Montana,Student loan,104,3.00,0.72,4.17,0.093,0.122,0.76
+VT,Vermont,Credit card or prepaid card,349,17.55,4.26,4.12,0.539,0.723,0.75
+MT,Montana,"Money transfer, virtual currency, or money service",133,3.84,1.05,3.67,0.119,0.178,0.67
+OR,Oregon,"Money transfer, virtual currency, or money service",735,3.66,1.05,3.50,0.173,0.178,0.97
+ME,Maine,Mortgage,340,7.04,2.04,3.45,0.245,0.347,0.71
+WV,West Virginia,Student loan,177,2.43,0.72,3.37,0.100,0.122,0.81
+MT,Montana,Mortgage,237,6.84,2.04,3.35,0.212,0.347,0.61
+NH,New Hampshire,Mortgage,441,6.68,2.04,3.27,0.316,0.347,0.91
+VT,Vermont,Checking or savings account,209,10.51,3.32,3.17,0.323,0.563,0.57
+OR,Oregon,Mortgage,1274,6.34,2.04,3.11,0.299,0.347,0.86
+IA,Iowa,Student loan,300,2.22,0.72,3.08,0.093,0.122,0.76
+ID,Idaho,"Payday, title, or personal loan",113,1.62,0.53,3.08,0.058,0.089,0.65
+ME,Maine,Credit card or prepaid card,632,13.09,4.26,3.07,0.455,0.723,0.63
+MN,Minnesota,Student loan,750,2.19,0.72,3.04,0.131,0.122,1.07
+OR,Oregon,Checking or savings account,2010,10.01,3.32,3.02,0.472,0.563,0.84
+CO,Colorado,Mortgage,2446,6.04,2.04,2.96,0.417,0.347,1.2
+SD,South Dakota,Checking or savings account,242,9.79,3.32,2.95,0.267,0.563,0.47
+CO,Colorado,Student loan,858,2.12,0.72,2.94,0.146,0.122,1.2
+WA,Washington,Student loan,963,2.11,0.72,2.93,0.123,0.122,1.01
+WA,Washington,"Money transfer, virtual currency, or money service",1387,3.04,1.05,2.91,0.177,0.178,1.0

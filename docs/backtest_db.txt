@@ -1,0 +1,260 @@
+==============================================================================
+DATABASE BACKTEST: final tables and views vs reference and raw CSVs
+==============================================================================
+Run date:        2026-12-06 20:03:58
+Script:          scripts/backtest_db.py
+Database:        consumer_complaints on 127.0.0.1:3309 (MySQL 8.4.13), read only
+Raw backtest:    docs/backtest_raw.txt (60 observed values read)
+Study period:    2020-01-01 to 2024-12-31
+Run time:        181.8 seconds
+Flag rule:       |% diff| > 0.5% (or any nonzero value when 0 is expected)
+
+Note: the reference counts are a CFPB API snapshot checked on 2026-12-06
+(see CLAUDE.md). The blank-state reference (24,900) is approximate.
+
+SUMMARY: 118 checks, 118 passed, 0 flagged
+
+Columns: Expected = CLAUDE.md reference (or a value derived from it or from
+another database count, as the label says). Raw CSV = the Observed value in
+docs/backtest_raw.txt for the same check (blank when the raw backtest has no
+matching line). Abs and % diff compare Observed with Expected.
+
+FLAGGED CHECKS: none
+
+==============================================================================
+ROWS, IDS AND STAGING VS FINAL
+==============================================================================
+Check                                                         Expected    Raw CSV   Observed  Abs diff   % diff  Status
+-----------------------------------------------------------  ---------  ---------  ---------  --------  -------  ------
+Final complaints rows                                        5,766,690  5,766,690  5,766,690        +0  +0.000%    PASS
+Distinct complaint_id in complaints                          5,766,690  5,766,690  5,766,690        +0  +0.000%    PASS
+Staging rows (stg_complaints)                                5,766,690  5,766,690  5,766,690        +0  +0.000%    PASS
+Staging rows in study period  (expected = all staging rows)  5,766,690             5,766,690        +0  +0.000%    PASS
+Duplicate staging IDs in period                                      0          0          0        +0      n/a    PASS
+Final rows minus distinct staging IDs                                0                     0        +0      n/a    PASS
+Staging IDs not found in complaints                                  0                     0        +0      n/a    PASS
+Final complaints outside 2020-01-01..2024-12-31                      0          0          0        +0      n/a    PASS
+
+==============================================================================
+PRODUCTS (14 CFPB PRODUCT NAMES)
+==============================================================================
+Check                                                                          Expected    Raw CSV   Observed  Abs diff   % diff  Status
+----------------------------------------------------------------------------  ---------  ---------  ---------  --------  -------  ------
+Credit reporting or other personal consumer reports                           2,767,637  2,767,637  2,767,637        +0  +0.000%    PASS
+Credit reporting, credit repair services, or other personal consumer reports  1,840,247  1,840,247  1,840,247        +0  +0.000%    PASS
+Debt collection                                                                 407,606    407,606    407,606        +0  +0.000%    PASS
+Checking or savings account                                                     194,070    194,070    194,070        +0  +0.000%    PASS
+Credit card or prepaid card                                                     140,890    140,890    140,890        +0  +0.000%    PASS
+Mortgage                                                                        118,748    118,748    118,748        +0  +0.000%    PASS
+Credit card                                                                      97,861     97,861     97,861        +0  +0.000%    PASS
+Money transfer, virtual currency, or money service                               66,236     66,236     66,236        +0  +0.000%    PASS
+Vehicle loan or lease                                                            49,586     49,586     49,586        +0  +0.000%    PASS
+Student loan                                                                     41,735     41,735     41,735        +0  +0.000%    PASS
+Payday loan, title loan, or personal loan                                        18,997     18,997     18,997        +0  +0.000%    PASS
+Payday loan, title loan, personal loan, or advance loan                          11,595     11,595     11,595        +0  +0.000%    PASS
+Prepaid card                                                                      8,585      8,585      8,585        +0  +0.000%    PASS
+Debt or credit management                                                         2,897      2,897      2,897        +0  +0.000%    PASS
+Products not in the reference list (0 names)                                          0          0          0        +0      n/a    PASS
+Rows in products table                                                               14                    14        +0  +0.000%    PASS
+
+==============================================================================
+PRODUCT CATEGORIES
+==============================================================================
+Check                                                                      Expected    Raw CSV   Observed  Abs diff   % diff  Status
+------------------------------------------------------------------------  ---------  ---------  ---------  --------  -------  ------
+Credit reporting  (2 names)                                               4,607,884  4,607,884  4,607,884        +0  +0.000%    PASS
+Credit reporting: products mapped elsewhere                                       0                     0        +0      n/a    PASS
+Credit card or prepaid card  (3 names)                                      247,336    247,336    247,336        +0  +0.000%    PASS
+Credit card or prepaid card: products mapped elsewhere                            0                     0        +0      n/a    PASS
+Payday, title, or personal loan  (2 names)                                   30,592     30,592     30,592        +0  +0.000%    PASS
+Payday, title, or personal loan: products mapped elsewhere                        0                     0        +0      n/a    PASS
+Ungrouped products not mapped to a same-name category                             0                     0        +0      n/a    PASS
+Rows in product_categories (14 names - 4 merged)                                 10                    10        +0  +0.000%    PASS
+Product categories with no product                                                0                     0        +0      n/a    PASS
+Credit reporting share of all complaints (%)  (reference rounded to 0.1)      79.90      79.91      79.91     +0.01  +0.013%    PASS
+
+==============================================================================
+STATES
+==============================================================================
+Check                                                                                Expected  Raw CSV  Observed  Abs diff   % diff  Status
+-----------------------------------------------------------------------------------  --------  -------  --------  --------  -------  ------
+State FL                                                                              771,356  771,356   771,356        +0  +0.000%    PASS
+State TX                                                                              702,892  702,892   702,892        +0  +0.000%    PASS
+State CA                                                                              592,308  592,308   592,308        +0  +0.000%    PASS
+State GA                                                                              429,930  429,930   429,930        +0  +0.000%    PASS
+State NY                                                                              370,422  370,422   370,422        +0  +0.000%    PASS
+Top 5 states are FL, TX, CA, GA, NY in order (1 = yes; observed FL, TX, CA, GA, NY)         1        1         1        +0  +0.000%    PASS
+NULL state  (reference is approximate)                                                 24,900   24,873    24,873       -27  -0.108%    PASS
+NULL state vs raw blank state count  (expected = raw CSV blank count)                  24,873             24,873        +0  +0.000%    PASS
+Complaint state codes missing from states table                                             0                  0        +0      n/a    PASS
+Distinct state values incl. NULL  (expected = raw CSV informational count, 63)             63                 63        +0  +0.000%    PASS
+
+==============================================================================
+TERRITORY, MILITARY AND FREELY ASSOCIATED CODES
+==============================================================================
+Check                                          Expected  Raw CSV  Observed  Abs diff   % diff  Status
+---------------------------------------------  --------  -------  --------  --------  -------  ------
+State VI                                          1,376    1,376     1,376        +0  +0.000%    PASS
+State AE                                          1,009    1,009     1,009        +0  +0.000%    PASS
+State AP                                            508      508       508        +0  +0.000%    PASS
+State GU                                            202      202       202        +0  +0.000%    PASS
+State AA                                             59       59        59        +0  +0.000%    PASS
+State AS                                             39       39        39        +0  +0.000%    PASS
+State MP                                             34       34        34        +0  +0.000%    PASS
+State MH                                              2        2         2        +0  +0.000%    PASS
+State FM                                              1        1         1        +0  +0.000%    PASS
+Territory and military total                      3,230    3,230     3,230        +0  +0.000%    PASS
+UM (was UNITED STATES MINOR OUTLYING ISLANDS)       643      643       643        +0  +0.000%    PASS
+states table rows                                    63                 63        +0  +0.000%    PASS
+
+==============================================================================
+TAGS (COMPLAINT_TAGS HOLDS ONE ROW PER COMPLAINT AND TAG)
+==============================================================================
+Check                                                Expected  Raw CSV  Observed  Abs diff   % diff  Status
+---------------------------------------------------  --------  -------  --------  --------  -------  ------
+Complaints with only "Servicemember"                  235,391  235,391   235,391        +0  +0.000%    PASS
+Complaints with only "Older American"                  92,216   92,216    92,216        +0  +0.000%    PASS
+Complaints with both tags                              27,895   27,895    27,895        +0  +0.000%    PASS
+Servicemember tag rows (only + both)                  263,286            263,286        +0  +0.000%    PASS
+Older American tag rows (only + both)                 120,111            120,111        +0  +0.000%    PASS
+complaint_tags rows (235,391 + 92,216 + 2 x 27,895)   383,397            383,397        +0  +0.000%    PASS
+Complaints with at least one tag                      355,502            355,502        +0  +0.000%    PASS
+Rows in tags table                                          2                  2        +0  +0.000%    PASS
+
+==============================================================================
+OTHER COLUMNS VS RAW CSV BACKTEST (EXPECTED = RAW CSV OBSERVED)
+==============================================================================
+Check                                                                                                Expected  Raw CSV   Observed  Abs diff   % diff  Status
+--------------------------------------------------------------------------------------------------  ---------  -------  ---------  --------  -------  ------
+Complaints received in 2020                                                                           444,212             444,212        +0  +0.000%    PASS
+Complaints received in 2021                                                                           495,940             495,940        +0  +0.000%    PASS
+Complaints received in 2022                                                                           800,245             800,245        +0  +0.000%    PASS
+Complaints received in 2023                                                                         1,292,041           1,292,041        +0  +0.000%    PASS
+Complaints received in 2024                                                                         2,734,252           2,734,252        +0  +0.000%    PASS
+Timely = 1 (Yes)                                                                                    5,737,628           5,737,628        +0  +0.000%    PASS
+Timely = 0 (No)                                                                                        29,062              29,062        +0  +0.000%    PASS
+Timely NULL                                                                                                 0                   0        +0      n/a    PASS
+Channel Web                                                                                         5,559,102           5,559,102        +0  +0.000%    PASS
+Channel Phone                                                                                         104,958             104,958        +0  +0.000%    PASS
+Channel Referral                                                                                       70,200              70,200        +0  +0.000%    PASS
+Channel Postal mail                                                                                    27,055              27,055        +0  +0.000%    PASS
+Channel Fax                                                                                             5,358               5,358        +0  +0.000%    PASS
+Channel Email                                                                                              17                  17        +0  +0.000%    PASS
+Response Closed with explanation                                                                    3,427,879           3,427,879        +0  +0.000%    PASS
+Response Closed with non-monetary relief                                                            2,246,276           2,246,276        +0  +0.000%    PASS
+Response Closed with monetary relief                                                                   88,053              88,053        +0  +0.000%    PASS
+Response Untimely response                                                                              4,461               4,461        +0  +0.000%    PASS
+Response In progress                                                                                        1                   1        +0  +0.000%    PASS
+Response (NULL)                                                                                            20                  20        +0  +0.000%    PASS
+Companies (raw distinct names, before case merge)  (lower is expected: case/accent variants merge)      5,887               5,880        -7  -0.119%    PASS
+Sub-product 'Not specified'                                                                                98                  98        +0  +0.000%    PASS
+Issue 'Not specified'                                                                                       6                   6        +0  +0.000%    PASS
+
+==============================================================================
+CENSUS DEMOGRAPHICS
+==============================================================================
+Check                                      Expected  Raw CSV  Observed  Abs diff   % diff  Status
+-----------------------------------------  --------  -------  --------  --------  -------  ------
+state_demographics rows                          52       52        52        +0  +0.000%    PASS
+stg_acs rows                                     52       52        52        +0  +0.000%    PASS
+Distinct data_period values                       1                  1        +0  +0.000%    PASS
+Rows with a NULL Census value                     0                  0        +0      n/a    PASS
+Demographic places = 50 states + DC + PR         52                 52        +0  +0.000%    PASS
+Min median income (USD)                      26,297             26,297        +0  +0.000%    PASS
+Max median income (USD)                     109,870            109,870        +0  +0.000%    PASS
+Min bachelor's+ (%)  (raw rounded to 0.1)     24.10              24.13     +0.03  +0.124%    PASS
+Max bachelor's+ (%)  (raw rounded to 0.1)     64.20              64.25     +0.05  +0.078%    PASS
+
+==============================================================================
+VIEW V_STATE_COMPLAINT_RATES
+==============================================================================
+Check                                                                                             Expected  Raw CSV   Observed  Abs diff   % diff  Status
+-----------------------------------------------------------------------------------------------  ---------  -------  ---------  --------  -------  ------
+Rows                                                                                                    52                  52        +0  +0.000%    PASS
+Distinct states                                                                                         52                  52        +0  +0.000%    PASS
+Sum of complaint_count = complaints whose state has demographics  (expected from a direct join)  5,737,944           5,737,944        +0  +0.000%    PASS
+Same sum vs reference arithmetic (total - blank - territories/military - UM)                     5,737,944           5,737,944        +0  +0.000%    PASS
+Rows whose rate differs from 1000 * count / population                                                   0                   0        +0      n/a    PASS
+
+==============================================================================
+VIEW V_STATE_PRODUCT_MIX
+==============================================================================
+Check                                                              Expected  Raw CSV   Observed  Abs diff   % diff  Status
+----------------------------------------------------------------  ---------  -------  ---------  --------  -------  ------
+Rows = distinct (state, product) pairs among the 52 places              728                 728        +0  +0.000%    PASS
+Sum of complaint_count = complaints whose state has demographics  5,737,944           5,737,944        +0  +0.000%    PASS
+Distinct states                                                          52                  52        +0  +0.000%    PASS
+Distinct products                                                        14                  14        +0  +0.000%    PASS
+Distinct categories                                                      10                  10        +0  +0.000%    PASS
+States whose product shares do not sum to 100 +/- 0.2                     0                   0        +0      n/a    PASS
+
+==============================================================================
+VIEW V_STATE_COMPANY_RESPONSES
+==============================================================================
+Check                                                       Expected  Raw CSV   Observed  Abs diff   % diff  Status
+---------------------------------------------------------  ---------  -------  ---------  --------  -------  ------
+Sum of complaint_count = complaints with a state           5,741,817           5,741,817        +0  +0.000%    PASS
+Distinct place codes = distinct non-NULL complaint states         62                  62        +0  +0.000%    PASS
+'Not recorded' complaints = NULL response with a state            20                  20        +0  +0.000%    PASS
+
+==============================================================================
+VIEW V_COMPLAINTS_DETAIL
+==============================================================================
+Check                                      Expected  Raw CSV   Observed  Abs diff   % diff  Status
+----------------------------------------  ---------  -------  ---------  --------  -------  ------
+Rows = complaints                         5,766,690           5,766,690        +0  +0.000%    PASS
+Rows vs reference total                   5,766,690           5,766,690        +0  +0.000%    PASS
+Credit reporting rows                     4,607,884           4,607,884        +0  +0.000%    PASS
+NULL state rows                              24,873              24,873        +0  +0.000%    PASS
+Rows with a state code but no state name          0                   0        +0      n/a    PASS
+tags = "Servicemember"                      235,391  235,391    235,391        +0  +0.000%    PASS
+tags = "Older American"                      92,216   92,216     92,216        +0  +0.000%    PASS
+tags = "Older American, Servicemember"       27,895   27,895     27,895        +0  +0.000%    PASS
+
+==============================================================================
+DATE RANGE IN COMPLAINTS
+==============================================================================
+min(date_received) = 2020-01-01, max(date_received) = 2024-12-31
+
+==============================================================================
+STATES TABLE BY JURISDICTION_TYPE
+==============================================================================
+District                   1
+Freely Associated State    3
+Military                   3
+State                      50
+Territory                  6
+
+==============================================================================
+POPULATION RECONCILIATION (RAW -> STAGING -> FINAL -> PER-CAPITA VIEWS)
+==============================================================================
+Raw CSV rows                                  5,766,690
+Staging rows (stg_complaints)                 5,766,690
+Final complaints                              5,766,690
+  minus NULL state                               24,873
+  = complaints with a state                   5,741,817   (v_state_company_responses)
+  minus territory/military codes                  3,230
+  minus UM                                          643
+  minus other codes without demographics              0
+  = complaints in the 52 places               5,737,944   (v_state_complaint_rates, v_state_product_mix)
+Share of all complaints in the 52 places        99.502%
+
+==============================================================================
+QUERY TIMINGS (SECONDS)
+==============================================================================
+complaints count                             0.88
+complaint id stats                           1.34
+staging stats                                7.46
+staging ids missing from final              11.16
+complaints by product                        2.96
+complaints by state                          0.41
+tag combinations                             0.21
+complaints by year                           0.72
+v_state_complaint_rates                      0.51
+v_state_product_mix                         24.83
+v_state_company_responses                   11.78
+v_complaints_detail count                   26.99
+v_complaints_detail by category             27.52
+v_complaints_detail tags                    25.36
+
+SUMMARY: 118 checks, 118 passed, 0 flagged

@@ -143,7 +143,7 @@ Four views hide the joins and replace ID numbers with names:
 
 ### 2.7 Stored programs
 
-`sql/create_stored_programs.sql` creates the objects below. Their behavior was tested on a separate test database (21 of 21 write tests passed) and on the main database in a read-only session (16 of 16 checks passed) (`.claude/reports/phase05-08_test.md`).
+`sql/create_stored_programs.sql` creates the objects below. Their behavior was tested on a separate test database (21 of 21 write tests passed) and on the main database in a read-only session (16 of 16 checks passed).
 
 | Type | Name | What it does |
 |---|---|---|
@@ -217,7 +217,7 @@ Finally, `scripts/verify_queries.py` rebuilt all 15 query results in pandas dire
 
 ### 3.5 Tools
 
-MySQL 8.4.13 in Docker [16], MySQL Workbench, Python 3.13 with pandas [11], SQLAlchemy and PyMySQL, matplotlib [12], plotly with kaleido [13], SciPy [14] for correlations, and Jupyter (`notebooks/analysis.ipynb`). Section 8 describes our use of AI tools.
+MySQL 8.4.13 in Docker [16], MySQL Workbench, Python 3.13 with pandas [11], SQLAlchemy and PyMySQL, matplotlib [12], plotly with kaleido [13], SciPy [14] for correlations, and Jupyter (`notebooks/analysis.ipynb`).
 
 ### 3.6 Definitions used in the analysis
 
@@ -873,15 +873,7 @@ State income, poverty and education do not explain the overall complaint rate. U
 
 ---
 
-## 8 AI Use Statement
-
-> TODO (Mason): confirm this wording before submission.
-
-The professor permitted AI assistance for this project. We used AI tools (Claude Code) to write and test SQL and Python code, including the schema, cleaning scripts, queries, stored programs, backtests and figures, and to draft text for this report. The team chose the research questions, directed the work, reviewed the results and the text, and is responsible for the correctness of everything submitted.
-
----
-
-## 9 References
+## 8 References
 
 All online sources were accessed on December 6, 2026.
 

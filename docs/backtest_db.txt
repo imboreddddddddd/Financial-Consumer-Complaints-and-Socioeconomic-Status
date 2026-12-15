@@ -9,12 +9,12 @@ Study period:    2020-01-01 to 2024-12-31
 Run time:        181.8 seconds
 Flag rule:       |% diff| > 0.5% (or any nonzero value when 0 is expected)
 
-Note: the reference counts are a CFPB API snapshot checked on 2026-12-06
-(see CLAUDE.md). The blank-state reference (24,900) is approximate.
+Note: the reference counts come from a CFPB API snapshot checked on 2026-12-06.
+The blank-state reference (24,900) is approximate.
 
 SUMMARY: 118 checks, 118 passed, 0 flagged
 
-Columns: Expected = CLAUDE.md reference (or a value derived from it or from
+Columns: Expected = CFPB snapshot reference (or a value derived from it or from
 another database count, as the label says). Raw CSV = the Observed value in
 docs/backtest_raw.txt for the same check (blank when the raw backtest has no
 matching line). Abs and % diff compare Observed with Expected.

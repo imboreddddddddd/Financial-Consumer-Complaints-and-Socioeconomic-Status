@@ -3,7 +3,7 @@ Backtest the loaded MySQL database (final tables and views).
 
 This script counts what is inside the final tables and analysis views and
 compares those counts to two sources:
-    1. the CFPB reference numbers in CLAUDE.md (the "expected" column), and
+    1. the reference counts from the CFPB API snapshot (the "expected" column), and
     2. the raw CSV backtest in docs/backtest_raw.txt (the "raw CSV" column),
        so we can see whether anything was lost or changed between the raw
        files and the database.
@@ -42,7 +42,7 @@ REPORT_FILE = REPO_ROOT / "docs" / "backtest_db.txt"
 FLAG_THRESHOLD_PCT = 0.5
 
 # ---------------------------------------------------------------------------
-# Reference counts from CLAUDE.md (CFPB API snapshot, 2026-12-06).
+# Reference counts from the CFPB API snapshot checked on 2026-12-06.
 # ---------------------------------------------------------------------------
 REF_TOTAL = 5_766_690
 REF_PRODUCTS = {
@@ -186,7 +186,7 @@ class Backtest:
         out.append(f"SUMMARY: {len(checks)} checks, {len(checks) - len(flagged)} passed, "
                    f"{len(flagged)} flagged")
         out.append("")
-        out.append("Columns: Expected = CLAUDE.md reference (or a value derived from it or from")
+        out.append("Columns: Expected = CFPB snapshot reference (or a value derived from it or from")
         out.append("another database count, as the label says). Raw CSV = the Observed value in")
         out.append("docs/backtest_raw.txt for the same check (blank when the raw backtest has no")
         out.append("matching line). Abs and % diff compare Observed with Expected.")
@@ -412,7 +412,7 @@ def run_checks(con, bt):
     bt.check("Complaints with at least one tag", REF_TAG_SM_ONLY + REF_TAG_OA_ONLY + REF_TAG_BOTH, tagged)
     bt.check("Rows in tags table", 2, int(q1(con, "SELECT COUNT(*) FROM tags")))
 
-    # ----- Other columns vs raw CSV (no CLAUDE.md reference) ---------------
+    # ----- Other columns vs raw CSV (no CFPB snapshot reference) ---------------
     bt.section("Other columns vs raw CSV backtest (expected = raw CSV observed)")
     years = dict((int(y), int(n)) for y, n in timed("complaints by year", """
         SELECT YEAR(date_received), COUNT(*) FROM complaints GROUP BY YEAR(date_received)"""))
@@ -589,8 +589,8 @@ def main():
         f"Run time:        {time.time() - start:.1f} seconds",
         f"Flag rule:       |% diff| > {FLAG_THRESHOLD_PCT}% (or any nonzero value when 0 is expected)",
         "",
-        "Note: the reference counts are a CFPB API snapshot checked on 2026-12-06",
-        "(see CLAUDE.md). The blank-state reference (24,900) is approximate.",
+        "Note: the reference counts come from a CFPB API snapshot checked on 2026-12-06.",
+        "The blank-state reference (24,900) is approximate.",
     ]
     report = bt.render(header)
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)

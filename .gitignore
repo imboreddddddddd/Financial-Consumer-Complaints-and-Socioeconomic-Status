@@ -1,7 +1,5 @@
-# Private AI workflow files (Mason only)
-CLAUDE.md
+# Local project planning notes
 plan.md
-.claude/
 
 # Logs
 logs
@@ -249,3 +247,6 @@ poetry.lock  # remove this line if you want to commit Poetry lockfiles
 # OS and editor junk
 .DS_Store
 *.bak
+
+# Mason's private speaking notes
+docs/presentation_script.md

@@ -3,8 +3,8 @@ Backtest the raw data files before they go into MySQL.
 
 This script reads the raw CFPB complaint CSVs and the Census ACS CSV with
 pandas (no database), counts what is inside them, and compares those counts
-to the CFPB reference numbers in CLAUDE.md. The results are saved as a plain
-text report at docs/backtest_raw.txt.
+to the reference counts from the CFPB API snapshot. The results are saved
+as a plain text report at docs/backtest_raw.txt.
 
 Run from the repo root:
     .venv/bin/python scripts/backtest_csv.py
@@ -59,7 +59,7 @@ CFPB_COLUMNS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Reference counts from CLAUDE.md (CFPB API snapshot checked 2026-12-06).
+# Reference counts from the CFPB API snapshot checked on 2026-12-06.
 # ---------------------------------------------------------------------------
 EXPECTED_TOTAL = 5_766_690
 
@@ -107,7 +107,7 @@ EXPECTED_TOP_STATES = {
     "NY": 370_422,
 }
 
-EXPECTED_BLANK_STATE = 24_900  # CLAUDE.md says "about 24,900"
+EXPECTED_BLANK_STATE = 24_900  # Approximate reference count
 
 # Territory and military mail codes that are not in our states table.
 EXPECTED_TERRITORY_CODES = {
@@ -587,9 +587,9 @@ def build_report(files, scan, cfpb_checks, missing_months, other_products,
         "",
         f"SUMMARY: {summary}",
         "",
-        "Note: the reference counts are a CFPB API snapshot checked on 2026-12-06",
-        "(see CLAUDE.md). The CFPB can revise or remove historical records, so small",
-        "differences can be real changes in the source, not errors in our files.",
+        "Note: the reference counts come from a CFPB API snapshot checked on 2026-12-06.",
+        "The CFPB can revise or remove historical records, so small differences",
+        "can reflect changes in the source data.",
         "The blank-state reference (24,900) is approximate.",
         "",
     ]

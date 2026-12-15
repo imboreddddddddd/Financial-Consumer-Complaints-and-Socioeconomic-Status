@@ -13,9 +13,9 @@ Flag rule:       |% diff| > 0.5% (or any nonzero value when 0 is expected)
 
 SUMMARY: 60 checks, 60 passed, 0 flagged
 
-Note: the reference counts are a CFPB API snapshot checked on 2026-12-06
-(see CLAUDE.md). The CFPB can revise or remove historical records, so small
-differences can be real changes in the source, not errors in our files.
+Note: the reference counts come from a CFPB API snapshot checked on 2026-12-06.
+The CFPB can revise or remove historical records, so small differences
+can reflect changes in the source data.
 The blank-state reference (24,900) is approximate.
 
 FLAGGED CHECKS: none
